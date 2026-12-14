@@ -1,0 +1,6 @@
+raw.csv
+__pycache__/
+.*cache/
+.venv/
+.env*
+.streamlit/secrets.toml
