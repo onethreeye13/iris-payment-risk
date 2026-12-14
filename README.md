@@ -1,5 +1,7 @@
 # Iris · Payment Fraud Detection & Risk Analytics
 
+**[Launch the live demo ↗](https://iris-payment-risk.streamlit.app/)** · Synthetic payments · No local installation required
+
 **How can a model rank payments well and still miss every fraud case in December?** Iris is a Streamlit application for investigating that question on simulated SEPA transfers. It combines a searchable ledger, live XGBoost inference, TreeSHAP explanations and an interactive review queue experiment.
 
 ![Q4 risk overview](docs/0.png)
