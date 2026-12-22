@@ -1,0 +1,56 @@
+[data-testid=stHeader]{background:transparent;height:0}
+.block-container{max-width:1550px;padding:1.2rem 5% 4rem}
+.st-key-navigation [data-testid=stHorizontalBlock]{align-items:center}
+.wordmark{display:flex;align-items:center;gap:14px;font:600 20px Arial;letter-spacing:.26em}
+.wordmark i{width:32px;height:32px;border-radius:50%;background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 2px 4px),linear-gradient(135deg,#ffcb84,#ed574a 55%,#ad295e);transform:skew(-12deg)}
+.st-key-navigation [role=radiogroup]{justify-content:flex-end;gap:5px}
+.st-key-navigation [role=radiogroup] label{margin:0;padding:9px 16px;border-radius:40px}
+.st-key-navigation [role=radiogroup] label>div:first-child{position:absolute;opacity:0}
+.st-key-navigation label:has(input:focus-visible){outline:2px solid #932a42}
+.st-key-navigation label:hover{background:#faeee5}
+.st-key-navigation label:has(input:checked){background:#ffdfd5;color:#83281f}
+.st-key-navigation [role=radiogroup] p{font-weight:500;font-size:14px}
+.iris{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#fff4eb;padding:38px 4%;margin:6px 0 4px}
+.iris:before,.iris:after{content:"";position:absolute;inset:0;z-index:-1}
+.iris:before{background:
+ radial-gradient(ellipse 41% 54% at 81% 105%,#d7095a 11%,#fb4767 55%,#ff9b87 74%,#ffe6c7 89%,transparent 97%),
+ radial-gradient(ellipse 31% 70% at 76% 38%,#ee4655,#ff825c 37%,#ffcebd75 73%,transparent 95%),
+ radial-gradient(ellipse 43% 60% at 52% 86%,#ffbc54,#ffdc95 41%,transparent 85%),
+ linear-gradient(169deg,#fffcf5 14%,#fff6ed 45%,#ffbba7 92%);transform:skewY(-3deg) scale(1.02,1.25);transform-origin:100% 50%}
+.iris:after{background:repeating-linear-gradient(90deg,#ac263126 0px,#fff9 1px,#fff4 2px,transparent 5px,#8e132313 8px,#fff8 9px,#fff2 10px);
+ mask-image:radial-gradient(ellipse 50% 76% at 76% 64%,#000 18%,#000a 68%,transparent 99%)}
+.iris .glow{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#fff9f2 1%,#fff7effa 25%,#fff6efba 38%,transparent 59%),linear-gradient(180deg,#fff8f1 0%,#fff8f1 9%,transparent 42%)}
+.iris small{font:600 11px Arial;letter-spacing:.14em;color:#8c342a}
+.iris h1{margin:0;font:400 clamp(40px,4.5vw,72px)/1.04 Arial;letter-spacing:-.058em;padding:16px 0 12px;color:#291f1e}
+.iris p{font:16px/1.5 Arial;max-width:43%;margin:0;color:#55403b}
+.iris.overview{padding-block:65px}
+.iris.detail h1{font-size:clamp(32px,3.6vw,52px)}
+.iris.detail{padding-block:30px}
+.st-key-navigation [role=radiogroup] label svg{display:none}
+.st-key-navigation [role=radiogroup]{width:100%}
+.st-key-navigation [data-testid=stRadio]{display:flex;justify-content:flex-end}
+.st-key-summary{padding:14px 0 22px;border-bottom:1px solid #e8ddd4}
+[data-testid=stMetric]{padding:0 0 0 20px;border-left:2px solid #fac8b4}
+[data-testid=stMetricLabel]{color:#705954}
+[data-testid=stMetricValue]{font:400 clamp(24px,2.25vw,36px) Arial;letter-spacing:-.04em}
+[data-testid=stVerticalBlockBorderWrapper]{border-radius:16px!important;border-color:#e8ded5!important;background:#fffefb;padding:22px!important}
+[data-testid=stWidgetLabel] p{color:#624b44;font-weight:500}
+@media(max-width:950px){
+.st-key-navigation [role=radiogroup] label{padding:8px}
+.iris p{max-width:62%}
+.iris .glow{background:linear-gradient(105deg,#fff8f0 18%,#fff7efcc 47%,transparent 78%)}
+}
+@media(max-width:700px){
+.block-container{padding-top:18px}
+.st-key-navigation [role=radiogroup],.st-key-summary [data-testid=stHorizontalBlock]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st-key-navigation [role=radiogroup] label{padding:8px 4px;justify-content:center}
+.st-key-navigation [role=radiogroup] p{font-size:12px}
+.st-key-summary [data-testid=stMetric]{padding-left:6px}
+.st-key-summary [data-testid=stMetricValue]{font-size:5vw}
+.st-key-navigation [data-testid=stRadio]{display:block}
+.iris,.iris.detail,.iris.overview{padding:24px 18px 76px}
+.iris .glow{background:linear-gradient(#fff7f0 4%,#fff8efd9 52%,transparent 95%)}
+.iris p{max-width:100%;font-size:14px}
+.iris h1{margin:0;font-size:35px}
+.iris small{font-size:9px}
+}

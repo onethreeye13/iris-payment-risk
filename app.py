@@ -8,24 +8,7 @@ from risk import explain, features, stats, classify
 from charts import trend, amounts, bars, curves
 
 st.set_page_config(page_title="Iris · Payment intelligence", layout="wide")
-st.markdown(
-    """<style>
-[data-testid=stHeader]{background:transparent}
-.block-container{padding:3rem 4% 3rem;max-width:1560px}
-[data-testid=stSidebar]{background:#101529;border-right:1px solid #252c43}
-[data-testid=stSidebar] h1{font-size:2rem;letter-spacing:-1px}
-h1{letter-spacing:-1.3px;font-weight:650}
-[data-testid=stMetric], [data-testid=stVerticalBlockBorderWrapper]{background:#13192D;border:1px solid #29314A!important;border-radius:16px}
-[data-testid=stMetric]{padding:14px 18px;background:linear-gradient(120deg,#201F3C,#141A30)}
-[data-testid=stMetricValue]{font-size:1.8rem;font-weight:600}
-[data-testid=stMetricLabel]{color:#CAC9E6}
-.kicker{color:#C2AEFF;font-size:11px;font-weight:700;letter-spacing:2px}
-[data-testid=stSidebar] [role=radiogroup] label{padding:10px;width:100%;border-radius:9px}
-[data-testid=stSidebar] [role=radiogroup] label:has(input:checked){background:#302952}
-</style>""",
-    unsafe_allow_html=True,
-)
-
+st.html(Path("iris.css"))
 
 @st.cache_resource
 def load():
@@ -44,29 +27,32 @@ t = res["XGBoost"]["threshold"]
 levels = ["Low", "Medium", "High"]
 bands = pd.cut(d.XGBoost, [-1, t / 2, t, 2], labels=levels, right=False)
 pages = ["Risk overview", "Transaction simulator", "Explainability", "Performance lab"]
-with st.sidebar:
-    st.markdown("# :violet[◉]  Iris")
-    st.caption("PAYMENT INTELLIGENCE")
-    st.divider()
-    page = st.radio("Workspace", pages, label_visibility="collapsed")
-    st.divider()
-    st.markdown("**SynSEPA**  ·  Q4 2024")
-    st.caption("Synthetic payments · EUR\n\nResearch demo only. No live decisions.")
-    st.markdown(
-        "[Data credits ↗](https://huggingface.co/datasets/EpiphanyTech/SynSEPA)"
-    )
-st.markdown(
-    "<div class=kicker>IRIS &nbsp; / &nbsp; RISK ANALYTICS &nbsp; / &nbsp; 0"
-    + str(pages.index(page) + 1)
-    + "</div>",
-    unsafe_allow_html=True,
-)
-st.title(page)
+with st.container(key="navigation"):
+    logo, nav = st.columns([1, 5])
+    logo.html('<div class="wordmark"><i></i>IRIS</div>')
+    page = nav.radio("Workspace", pages, horizontal=True, label_visibility="collapsed")
+
+intro = [
+    "Explore fraud patterns across synthetic SEPA payments.",
+    "Change a transfer’s details to see how XGBoost scores it.",
+    "See which features push a payment’s score up or down.",
+    "Compare classifiers and measure the cost of extra alerts.",
+]
+index = pages.index(page)
+variant = "overview" if not index else "detail"
+st.html(f"""
+<section class="iris {variant}">
+  <span class="glow"></span>
+  <small>PAYMENT INTELLIGENCE &nbsp; / &nbsp; Q4 2024</small>
+  <h1>{page}</h1><p>{intro[index]}</p>
+</section>
+""")
 
 
 def cards(items):
-    for col, (k, v) in zip(st.columns(len(items)), items.items()):
-        col.metric(k, v)
+    with st.container(key="summary"):
+        for col, (k, v) in zip(st.columns(len(items)), items.items()):
+            col.metric(k, v)
 
 
 def local(row):
@@ -288,3 +274,7 @@ else:
     st.caption(
         "Curves show sampled points for the selected period. Dotted lines mark random baselines. Lab changes never update the deployed demo cutoff."
     )
+
+
+st.divider()
+st.caption("Iris   ·   [SynSEPA](https://huggingface.co/datasets/EpiphanyTech/SynSEPA)   ·   Synthetic payments in EUR   ·   Research only. No live decisions.")

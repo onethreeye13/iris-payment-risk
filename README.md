@@ -4,7 +4,7 @@
 
 **How can a model rank payments well and still miss every fraud case in December?** Iris is a Streamlit application for investigating that question on simulated SEPA transfers. It combines a searchable ledger, live XGBoost inference, TreeSHAP explanations and an interactive review queue experiment.
 
-![Q4 risk overview](docs/0.png)
+![Iris dashboard with Q4 payment volume, fraud trends and searchable ledger](docs/0.png)
 
 ## Run the app
 
@@ -53,7 +53,7 @@ Training downloads a 299 MiB CSV over HTTPS if absent, verifies SHA-256, process
 | train.py | EDA, chronological split, model search, threshold selection, export |
 | evaluate.py | Full curve integration, confusion counts and monthly diagnostics |
 | artifacts/ | Native XGBoost model, evaluation scores in Parquet, JSON metrics and global importance |
-| app.py and charts.py | Streamlit session interactions and Plotly views |
+| app.py, iris.css and charts.py | Streamlit session interactions and Plotly views |
 | tests/ | Data, policy, inference and UI regression checks |
 
 [Data card](docs/data.md) · [Validation and deployment](docs/deploy.md)

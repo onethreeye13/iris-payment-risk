@@ -3,9 +3,9 @@ import streamlit as st
 import numpy as np
 from sklearn.metrics import roc_curve, precision_recall_curve
 
-VIOLET = "#B398FF"
-MINT = "#5EDBC9"
-PINK = "#FF9BAF"
+CORAL = "#cc453f"
+TEAL = "#15786f"
+PINK = "#a63762"
 
 
 def draw(fig, height=240):
@@ -14,12 +14,12 @@ def draw(fig, height=240):
         margin=dict(t=12, b=10, l=5, r=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#CACEE5", size=12),
+        font=dict(color="#594c49", size=12),
         legend=dict(orientation="h", y=1.18),
         hovermode="closest",
     )
     fig.update_xaxes(automargin=True, showgrid=False, zeroline=False)
-    fig.update_yaxes(automargin=True, gridcolor="#272F47", zeroline=False)
+    fig.update_yaxes(automargin=True, gridcolor="#eee5dc", zeroline=False)
     st.plotly_chart(fig, theme=None, config={"displayModeBar": False})
 
 
@@ -31,9 +31,9 @@ def trend(d):
             y=s["mean"],
             customdata=s[["size", "sum"]],
             hovertemplate="%{x}<br>%{y:.2%} fraud<br>%{customdata[1]} of %{customdata[0]}<extra></extra>",
-            line=dict(color=VIOLET, width=2),
+            line=dict(color=CORAL, width=2),
             fill="tozeroy",
-            fillcolor="rgba(173,136,255,.15)",
+            fillcolor="rgba(253,118,76,.14)",
         )
     )
     draw(f.update_yaxes(tickformat=".1%"))
@@ -47,7 +47,7 @@ def amounts(d):
         go.Bar(
             x=["<50", "50–99", "100–499", "500–999", "1–5k", "5–10k", "10k+"],
             y=counts,
-            marker_color=MINT,
+            marker_color=["#ffbf86","#ffa371","#ff8867","#f26855","#de5353","#bf4254","#9b3354"],
         )
     )
     draw(f.update_xaxes(type="category", tickangle=-30))
@@ -60,7 +60,7 @@ def bars(s, local=True):
             y=s.index,
             x=s.values,
             orientation="h",
-            marker_color=[PINK if a > 0 else MINT for a in s] if local else VIOLET,
+            marker_color=[CORAL if a > 0 else TEAL for a in s] if local else CORAL,
             text=[f"{i:+.2f}" if local else f"{i:.2f}" for i in s],
             textposition="outside",
             cliponaxis=False,
@@ -73,7 +73,7 @@ def bars(s, local=True):
 def curves(d, names, pr):
     y = d.is_fraud
     f = go.Figure()
-    for name, color in zip(names, [VIOLET, MINT, PINK]):
+    for name, color in zip(names, [CORAL, TEAL, PINK]):
         if pr:
             b, a, _ = precision_recall_curve(y, d[name])
         else:
